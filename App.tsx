@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -12,41 +12,32 @@ import AppScreens from './components/AppScreens';
 import DownloadCTA from './components/DownloadCTA';
 
 
-type Page = 'user' | 'studio';
+export type Page = 'user' | 'studio';
 
-const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<Page>('user');
+export const pageFromPath = (path: string): Page =>
+  /^\/partners\/?$/.test(path) ? 'studio' : 'user';
 
-  const navigateTo = (page: Page) => {
-    setCurrentPage(page);
-    // Instant scroll to top to prevent staying at bottom of new page
-    window.scrollTo(0, 0);
-  };
-
-  return (
-    <div className="min-h-screen bg-black selection:bg-brand-500/30 selection:text-brand-200 font-sans">
-      <Navbar onNavigate={navigateTo} />
-      
-      <main>
-        {currentPage === 'user' ? (
-          <>
-            <Hero />
-            <HowItWorks />
-            <AppScreens />
-            <Features />
-            <Pricing />
-            <StudioCTA onNavigate={navigateTo} />
-            <FAQ />
-            <DownloadCTA />
-          </>
-        ) : (
-          <StudioLanding />
-        )}
-      </main>
-
-      <Footer onNavigate={navigateTo} />
-    </div>
-  );
-};
+const App: React.FC<{ page: Page }> = ({ page }) => (
+  <div className="min-h-screen bg-black selection:bg-brand-500/30 font-sans">
+    <Navbar />
+    <main>
+      {page === 'user' ? (
+        <>
+          <Hero />
+          <HowItWorks />
+          <AppScreens />
+          <Features />
+          <Pricing />
+          <StudioCTA />
+          <FAQ />
+          <DownloadCTA />
+        </>
+      ) : (
+        <StudioLanding />
+      )}
+    </main>
+    <Footer />
+  </div>
+);
 
 export default App;

@@ -4,11 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
 import { detectStore } from '../config/links';
 
-interface NavbarProps {
-  onNavigate: (page: 'user' | 'studio') => void;
-}
-
-const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -30,10 +26,10 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { name: 'How it works', href: '#how' },
-    { name: 'Features', href: '#features' },
-    { name: 'Pricing', href: '#pricing' },
-    { name: 'FAQ', href: '#faq' },
+    { name: 'How it works', href: '/#how' },
+    { name: 'Features', href: '/#features' },
+    { name: 'Pricing', href: '/#pricing' },
+    { name: 'FAQ', href: '/#faq' },
   ];
 
   const handleDownload = () => {
@@ -42,13 +38,9 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       window.open(store, '_blank', 'noopener');
       return;
     }
-    onNavigate('user');
-    setTimeout(() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }), 50);
-  };
-
-  const handleLogoClick = () => {
-    onNavigate('user');
-    setMobileMenuOpen(false);
+    const el = document.getElementById('download');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = '/#download';
   };
 
   return (
@@ -63,12 +55,13 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="flex justify-between items-center">
             {/* MASSIVE UPPER LEFT LOGO - FIXED SIZE */}
-            <div 
-              onClick={handleLogoClick}
+            <a
+              href="/"
+              aria-label="Tamareen home"
               className="flex-shrink-0 flex items-center cursor-pointer group transition-transform active:scale-95 z-[110]"
             >
               <Logo className={`w-auto transition-all duration-500 ${isScrolled ? 'h-5 md:h-6' : 'h-6 sm:h-7 md:h-8'}`} />
-            </div>
+            </a>
 
             {/* DESKTOP NAVIGATION */}
             <div className="hidden xl:flex items-center gap-8 2xl:gap-12 ml-10">
@@ -77,7 +70,6 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={() => onNavigate('user')}
                     className="text-neutral-400 hover:text-white transition-colors text-xs font-extrabold uppercase tracking-[0.2em] whitespace-nowrap"
                   >
                     {link.name}
@@ -89,8 +81,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
 
               {/* STUDIO OWNER SPECIFIC SECTION */}
               <div className="flex items-center gap-4">
-                <button
-                  onClick={() => onNavigate('studio')}
+                <a
+                  href="/partners/"
                   className={`group relative flex flex-col items-start whitespace-nowrap bg-white/5 hover:bg-brand-500/10 border border-brand-500/30 hover:border-brand-500 transition-all ${isScrolled ? 'px-4 py-2 rounded-xl' : 'px-6 py-3.5 rounded-2xl'}`}
                 >
                   <span className={`flex items-center gap-2 font-extrabold text-brand-500 uppercase tracking-[0.25em] transition-all ${isScrolled ? 'text-[8px] mb-0.5' : 'text-[10px] mb-1'}`}>
@@ -99,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <span className={`text-white font-extrabold uppercase tracking-tight leading-tight group-hover:text-brand-500 transition-colors ${isScrolled ? 'text-sm' : 'text-xl'}`}>
                     Partner With Us
                   </span>
-                </button>
+                </a>
 
                 <button 
                   onClick={handleDownload}
@@ -142,12 +134,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                       <Building2 className="w-12 h-12 text-brand-500 mx-auto mb-4" />
                       <p className="text-[10px] font-extrabold text-brand-500 uppercase tracking-[0.3em] mb-2">For Gym Owners Only</p>
                       <h3 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tighter mb-6 leading-none">Expand Your <br/> Studio Business</h3>
-                      <button 
-                          onClick={() => { onNavigate('studio'); setMobileMenuOpen(false); }}
+                      <a
+                          href="/partners/"
                           className="w-full bg-brand-500 text-black py-4 rounded-xl font-extrabold uppercase tracking-widest text-sm flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(171,226,37,0.3)] active:scale-95 transition-transform"
                       >
                           Partner with us <ArrowRight className="w-5 h-5" />
-                      </button>
+                      </a>
                     </div>
                 </div>
 
@@ -156,7 +148,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                         <a
                             key={link.name}
                             href={link.href}
-                            onClick={() => { onNavigate('user'); setMobileMenuOpen(false); }}
+                            onClick={() => setMobileMenuOpen(false)}
                             className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tighter hover:text-brand-500 transition-colors"
                         >
                             {link.name}

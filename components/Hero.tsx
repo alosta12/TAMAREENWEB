@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import StoreBadges from './StoreBadges';
 import PhoneFrame from './PhoneFrame';
@@ -17,11 +16,7 @@ const Hero: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-8 items-center">
         {/* Copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center lg:text-left"
+        <div className="animate-fade-up text-center lg:text-left"
         >
           <div className="inline-flex items-center gap-2 mb-7 px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full">
             <span className="relative flex w-2 h-2">
@@ -33,6 +28,7 @@ const Hero: React.FC = () => {
 
           <h1 className="text-[52px] leading-[0.95] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-extrabold tracking-[-0.04em] text-white mb-6">
             Train<br className="hidden lg:block" /> <span className="text-brand-500">your way.</span>
+            <span className="sr-only"> Book pilates, yoga and boxing classes in Beirut with Tamareen</span>
           </h1>
 
           <p className="text-neutral-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
@@ -46,14 +42,10 @@ const Hero: React.FC = () => {
             <div className="hidden sm:block w-px h-4 bg-white/10" />
             <div className="hidden sm:block">Pay per class with credits</div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Phone */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="relative flex justify-center lg:justify-end pb-24 md:pb-32"
+        <div className="animate-fade-up [animation-delay:150ms] relative flex justify-center lg:justify-end pb-24 md:pb-32"
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[620px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.22)_0%,transparent_70%)]" />
           <div className="relative xl:mr-36 2xl:mr-28 w-[250px] md:w-[290px]">
@@ -69,7 +61,7 @@ const Hero: React.FC = () => {
               priority
             />
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Marquee */}
@@ -83,10 +75,6 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <style>{`
-        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .animate-marquee { animation: marquee 30s linear infinite; }
-      `}</style>
     </section>
   );
 };

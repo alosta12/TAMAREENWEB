@@ -9,10 +9,10 @@ const screens = [
 ];
 
 const AppScreens: React.FC = () => (
-  <section id="app" className="py-20 md:py-28 bg-black relative overflow-hidden">
+  <section id="app" className="py-14 md:py-20 bg-black relative overflow-hidden">
     <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[1100px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(171,226,37,0.10)_0%,transparent_65%)] pointer-events-none" />
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative">
-      <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+      <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
         <span className="text-brand-500 font-semibold tracking-[0.2em] uppercase text-xs">Inside the app</span>
         <h2 className="mt-4 text-4xl md:text-6xl font-extrabold text-white tracking-[-0.03em] leading-[1]">
           Built for the way <span className="text-brand-500">you move.</span>

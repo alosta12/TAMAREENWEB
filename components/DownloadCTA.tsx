@@ -3,9 +3,9 @@ import StoreBadges from './StoreBadges';
 import Logo from './Logo';
 
 const DownloadCTA: React.FC = () => (
-  <section id="download" className="py-20 md:py-28 bg-black">
+  <section id="download" className="py-14 md:py-20 bg-black">
     <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-[40px] bg-brand-500 px-8 py-14 md:px-16 md:py-20 text-center">
+      <div className="relative overflow-hidden rounded-[40px] bg-brand-500 px-8 py-12 md:px-16 md:py-16 text-center">
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-black/10" />
         <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-white/20 blur-3xl" />
         <div className="relative">

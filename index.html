@@ -3,140 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tamareen - Train Your Way | One Credit. Any Studio.</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Tamareen is the ultimate fitness platform. One credit wallet for all gyms and studios. Book classes, find gyms near you, and train your way without hidden fees." />
-    <meta name="keywords" content="fitness app, gym membership, workout classes, yoga, boxing, hiit, pilates, crossfit, studio booking" />
-    <meta name="author" content="Tamareen" />
-    <link rel="canonical" href="https://tamareen.app/" />
+    <!--seo-head-->
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-itunes-app" content="app-id=6760870297" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="apple-itunes-app" content="app-id=6760870297" />
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tamareen.app/" />
-    <meta property="og:title" content="Tamareen - Train Your Way" />
-    <meta property="og:description" content="One credit wallet for all gyms and studios. Book classes, find gyms near you, and train your way." />
-    <meta property="og:image" content="https://tamareen.app/brand/og-image.png" />
-
-    <!-- Structured Data: WebSite & Organization -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Tamareen",
-      "url": "https://tamareen.app/",
-      "description": "One credit wallet for all gyms and studios."
-    }
-    </script>
-    
-    <!-- Structured Data: FAQ -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "What is Tamareen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Tamareen is a fitness platform that gives you a single credit wallet to access multiple gyms and studios. Buy credits once and train anywhere."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Are there any hidden fees or long-term lock-ins?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. With Tamareen, there are no hidden fees, no setup fees, and no long-term lock-ins. You have the freedom to move and mix your workouts."
-        }
-      }, {
-        "@type": "Question",
-        "name": "How do I check into a class?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every booking generates a secure 5-digit attendance code for safe and fair check-ins at the studio."
-        }
-      }]
-    }
-    </script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                400: '#caff5e', // Lighter highlight
-                500: '#abe225', // Main Brand Color from Logo
-                600: '#8cb81d', // Darker shade
-                glow: '#abe225', // Glow color
-              }
-            },
-            fontFamily: {
-              sans: ['Poppins', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      body {
-        font-family: 'Poppins', sans-serif;
-        -webkit-font-smoothing: antialiased;
-        background-color: #000; /* Neutral 950/Black */
-        color: #f5f5f5; /* Neutral 100 */
-      }
-      /* Custom scrollbar for chat widget */
-      .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-      }
-      .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-      }
-      .glass-card {
-        background: rgba(23, 23, 23, 0.6);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.25",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
   <body>
-    <div id="root">
-      <!-- Fallback content for SEO crawlers that do not execute JavaScript -->
-      <div style="display: none;" aria-hidden="true">
-        <h1>Tamareen - Train Your Way. One Credit. Any Studio.</h1>
-        <p>Tamareen is the ultimate fitness platform. One credit wallet for all gyms and studios. Buy credits once and train anywhere. No hidden fees, no long-term lock-ins.</p>
-        <h2>Book in Seconds</h2>
-        <p>Secure your spot instantly with real-time class availability. Find classes near you. Filter by location, rating, amenities, and class type.</p>
-        <h2>Fair & Secure Attendance</h2>
-        <p>Every booking generates a secure 5-digit attendance code for safe and fair check-ins.</p>
-        <img src="/brand/tamareen-logo.svg" alt="Tamareen Logo - Fitness App" />
-        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" alt="Fitness Background - Gym and Workout" />
-        <a href="https://tamareen.app/">Home</a>
-      </div>
-    </div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

@@ -2,35 +2,37 @@ import React from 'react';
 import { Search, CalendarClock, Wallet, KeyRound } from 'lucide-react';
 
 const steps = [
-  { icon: Search, title: 'Search', desc: 'Browse classes across partner studios by type, area and time.' },
-  { icon: CalendarClock, title: 'Choose a time', desc: 'Pick the session that fits your day — live availability.' },
-  { icon: Wallet, title: 'Book with credits', desc: 'One tap. Credits come straight out of your wallet.' },
-  { icon: KeyRound, title: 'Show your code', desc: 'Get a 5-digit check-in code. Show it at reception. Done.' },
+  { icon: Search, title: 'Search', desc: 'Find classes by type, area and time.' },
+  { icon: CalendarClock, title: 'Pick a time', desc: 'Live availability at every studio.' },
+  { icon: Wallet, title: 'Book with credits', desc: 'One tap, straight from your wallet.' },
+  { icon: KeyRound, title: 'Show your code', desc: 'A 5-digit code to check in.' },
 ];
 
 const HowItWorks: React.FC = () => (
-  <section id="how" className="py-20 md:py-28 bg-black relative">
+  <section id="how" className="pt-16 pb-12 md:pt-20 md:pb-14 bg-black">
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mb-12 md:mb-16">
-        <span className="text-brand-500 font-semibold tracking-[0.2em] uppercase text-xs">How it works</span>
-        <h2 className="mt-4 text-4xl md:text-6xl font-extrabold text-white tracking-[-0.03em] leading-[1]">
-          From scroll to sweat <span className="text-brand-500">in four taps.</span>
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 md:gap-8 mb-7">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-[-0.03em] leading-[1.05]">
+          From scroll to sweat in <span className="text-brand-500">four taps.</span>
         </h2>
+        <p className="text-neutral-400 text-sm md:text-base">How booking a class on Tamareen works.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {steps.map((s, i) => (
-          <div key={s.title} className="relative p-7 rounded-[28px] bg-neutral-900/70 border border-white/[0.06] overflow-hidden group hover:border-brand-500/40 transition-colors">
-            <span className="absolute -right-2 -top-6 text-[120px] font-extrabold text-white/[0.03] select-none leading-none">{i + 1}</span>
-            <div className="w-12 h-12 rounded-2xl bg-brand-500 text-black flex items-center justify-center mb-8">
-              <s.icon className="w-6 h-6" />
+          <li key={s.title} className="relative flex flex-col sm:flex-row items-start gap-3 sm:gap-3.5 p-4 md:p-5 rounded-2xl bg-neutral-900/70 border border-white/[0.06] hover:border-brand-500/40 transition-colors">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-brand-500 text-black flex items-center justify-center">
+              <s.icon className="w-5 h-5" aria-hidden="true" />
             </div>
-            <p className="text-neutral-500 text-xs font-semibold mb-2">Step {i + 1}</p>
-            <h3 className="text-white text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
-            <p className="text-neutral-400 text-sm leading-relaxed">{s.desc}</p>
-          </div>
+            <div className="min-w-0">
+              <h3 className="text-white font-bold text-[15px] md:text-base leading-tight">
+                <span className="text-neutral-500 font-semibold mr-1.5">{i + 1}.</span>{s.title}
+              </h3>
+              <p className="text-neutral-400 text-xs md:text-sm leading-snug mt-1">{s.desc}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 );

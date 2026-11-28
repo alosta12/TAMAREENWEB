@@ -2,13 +2,9 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import DashboardPreview from './DashboardPreview';
 
-interface StudioCTAProps {
-  onNavigate: (page: 'user' | 'studio') => void;
-}
-
-const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
+const StudioCTA: React.FC = () => {
   return (
-    <section className="py-24 bg-gradient-to-br from-neutral-900 to-black border-t border-white/5">
+    <section className="py-14 md:py-20 bg-gradient-to-br from-neutral-900 to-black border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-neutral-800/50 rounded-[40px] border border-white/10 p-8 md:p-16 relative overflow-hidden">
           {/* Decorative Background - Optimized */}
@@ -24,12 +20,12 @@ const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
                 Join Tamareen and bring more members into your classes — without extra marketing costs. Every partner gets their own dashboard to manage classes, check-ins and earnings.
               </p>
               
-              <button 
-                onClick={() => onNavigate('studio')}
-                className="bg-white text-black hover:bg-brand-500 transition-colors px-8 py-4 rounded-xl font-extrabold text-sm uppercase tracking-wide flex items-center gap-2"
+              <a
+                href="/partners/"
+                className="inline-flex bg-white text-black hover:bg-brand-500 transition-colors px-8 py-4 rounded-xl font-extrabold text-sm uppercase tracking-wide items-center gap-2"
               >
                 Partner With Us <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
 
             <DashboardPreview compact />

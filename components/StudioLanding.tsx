@@ -1,5 +1,9 @@
 import React from 'react';
 import DashboardPreview from './DashboardPreview';
+import { WHATSAPP_URL, SUPPORT_EMAIL } from '../config/links';
+
+const PARTNER_WA = `${WHATSAPP_URL}?text=${encodeURIComponent('Hi Tamareen, I would like to list my studio on Tamareen.')}`;
+const DEMO_MAIL = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Studio partner demo')}`;
 import { ArrowRight, BarChart3, Users, ShieldCheck, DollarSign, Settings, Globe, CheckCircle2, Activity } from 'lucide-react';
 
 const StudioLanding: React.FC = () => {
@@ -27,12 +31,10 @@ const StudioLanding: React.FC = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="w-full sm:w-auto px-8 py-3.5 bg-brand-500 text-black font-extrabold uppercase tracking-wide rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm md:text-base flex items-center justify-center gap-2">
-                Become a Partner <ArrowRight className="w-4 h-4" />
-              </button>
-              <button className="w-full sm:w-auto px-8 py-3.5 bg-neutral-900 border border-white/10 text-white font-bold uppercase tracking-wide rounded-xl hover:bg-neutral-800 transition-all text-sm md:text-base">
-                Book a Demo
-              </button>
+              <a href={PARTNER_WA} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center w-full sm:w-auto px-8 py-3.5 bg-brand-500 text-black font-extrabold uppercase tracking-wide rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm md:text-base flex items-center justify-center gap-2">Become a Partner <ArrowRight className="w-4 h-4" />
+              </a>
+              <a href={DEMO_MAIL} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center w-full sm:w-auto px-8 py-3.5 bg-neutral-900 border border-white/10 text-white font-bold uppercase tracking-wide rounded-xl hover:bg-neutral-800 transition-all text-sm md:text-base">Book a Demo
+              </a>
             </div>
          </div>
       </section>
@@ -70,62 +72,6 @@ const StudioLanding: React.FC = () => {
             Tamareen helps you increase class attendance, attract new customers, and streamline check-in —
             all while maintaining control of your pricing and your brand.
           </p>
-        </div>
-      </section>
-
-      {/* 2.5 STUDIO VIBE - Gallery Slider */}
-      <section className="py-12 bg-black border-b border-white/5 overflow-hidden">
-        <div className="px-4 sm:px-6 lg:px-8 mb-8 flex items-center justify-between">
-            <h2 className="text-3xl font-extrabold text-white uppercase tracking-tighter">The Vibe</h2>
-            <div className="md:hidden flex items-center gap-1 text-[10px] text-brand-500 font-bold uppercase tracking-widest animate-pulse">
-                <span>Swipe</span> <ArrowRight className="w-3 h-3" />
-            </div>
-        </div>
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-4 scrollbar-hide">
-            {[
-                { 
-                    text: "BEAST MODE", 
-                    sub: "UNLEASH IT", 
-                    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" 
-                },
-                { 
-                    text: "PUSH LIMITS", 
-                    sub: "GO HARDER", 
-                    img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800&auto=format&fit=crop" 
-                },
-                { 
-                    text: "TOP FORM", 
-                    sub: "LEVEL UP", 
-                    img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop" 
-                },
-                { 
-                    text: "ON FIRE", 
-                    sub: "FEEL THE BURN", 
-                    img: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?q=80&w=800&auto=format&fit=crop" 
-                },
-                { 
-                    text: "LIFT HEAVY", 
-                    sub: "PURE IRON", 
-                    img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop" 
-                }
-            ].map((item, i) => (
-                <div key={i} className="relative w-[280px] md:w-[320px] h-[400px] flex-shrink-0 snap-center rounded-2xl overflow-hidden group border border-white/10 hover:border-brand-500/50 transition-all">
-                    <img 
-                        src={item.img} 
-                        alt={item.text} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale contrast-125" 
-                        loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90"></div>
-                    
-                    <div className="absolute bottom-6 left-6 z-10">
-                        <p className="text-brand-500 font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1">
-                            {item.sub}
-                        </p>
-                        <h3 className="text-4xl md:text-5xl font-extrabold text-white uppercase tracking-tighter leading-none">{item.text}</h3>
-                    </div>
-                </div>
-            ))}
         </div>
       </section>
 
@@ -249,12 +195,10 @@ const StudioLanding: React.FC = () => {
                   Ready to Grow <br/> <span className="text-brand-500">Your Studio?</span>
               </h2>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button className="w-full sm:w-auto px-10 py-4 bg-brand-500 text-black font-extrabold uppercase tracking-widest rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm">
-                    Become a Partner
-                </button>
-                <button className="w-full sm:w-auto px-10 py-4 bg-neutral-900 border border-white/20 text-white font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-800 transition-all text-sm">
-                    Schedule a Call
-                </button>
+                <a href={PARTNER_WA} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center w-full sm:w-auto px-10 py-4 bg-brand-500 text-black font-extrabold uppercase tracking-widest rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm">Become a Partner
+                </a>
+                <a href={PARTNER_WA} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center w-full sm:w-auto px-10 py-4 bg-neutral-900 border border-white/20 text-white font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-800 transition-all text-sm">Schedule a Call
+                </a>
               </div>
           </div>
       </section>

@@ -42,9 +42,9 @@ const featuresList = [
 
 const Features: React.FC = () => {
   return (
-    <section id="features" className="py-16 md:py-24 bg-black relative">
+    <section id="features" className="py-14 md:py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-end justify-between mb-10 md:mb-16 gap-6 md:gap-8">
+        <div className="flex flex-col md:flex-row items-end justify-between mb-8 md:mb-12 gap-6 md:gap-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-4">
                 <Zap className="w-5 h-5 text-brand-500 fill-current" />

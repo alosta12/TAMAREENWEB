@@ -1,38 +1,42 @@
 import React from 'react';
 import { Check, ArrowRight, Info } from 'lucide-react';
 import { PricingTierProps } from '../types';
+import { detectStore } from '../config/links';
+
+const getPackage = () => {
+  const store = detectStore();
+  if (store) { window.open(store, '_blank', 'noopener'); return; }
+  document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
+};
 
 const tiers: PricingTierProps[] = [
   {
-    name: 'The Spark',
-    price: '$20',
+    name: 'Spark',
+    price: '$19.99',
     features: [
       '40 Credits',
-      'Validity: 30 days',
-      'Best for trying Tamareen',
+      'A great way to start',
     ],
     ctaText: 'Get Spark',
   },
   {
-    name: 'The Flow',
-    price: '$50',
+    name: 'Flow',
+    price: '$49.99',
     features: [
-      '105 Credits (5 Bonus)',
-      'Validity: 60 days',
-      'Save ~5%',
-      'Best for regular training',
+      '105 Credits',
+      '5 credits on us',
+      'Your go-to pack for your weekly classes.',
     ],
     highlight: true,
     ctaText: 'Get Flow',
   },
   {
-    name: 'The Pulse',
-    price: '$100',
+    name: 'Pulse',
+    price: '$99.99',
     features: [
-      '220 Credits (20 Bonus)',
-      'Validity: 90 days',
-      'Save ~10%',
-      'Best value for active users',
+      '220 Credits',
+      '20 credits on us',
+      'For the regulars — keep your week moving, at any studio.',
     ],
     ctaText: 'Get Pulse',
   },
@@ -40,7 +44,7 @@ const tiers: PricingTierProps[] = [
 
 const Pricing: React.FC = () => {
   return (
-    <section id="pricing" className="py-20 bg-black border-t border-white/5 relative overflow-hidden">
+    <section id="pricing" className="py-14 md:py-20 bg-black border-t border-white/5 relative overflow-hidden">
        {/* Decorative gradient - Optimized */}
        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.08)_0%,transparent_70%)] pointer-events-none"></div>
 
@@ -53,7 +57,7 @@ const Pricing: React.FC = () => {
                 </h2>
             </div>
             <p className="text-neutral-400 text-lg max-w-sm text-right md:text-right text-left font-medium">
-                Simple credit bundles. Flat pricing. No hidden fees.
+                Simple credit packs, bought in the app. No memberships, no hidden fees.
             </p>
         </div>
 
@@ -103,6 +107,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <button
+                  onClick={getPackage}
                   className={`w-full py-3.5 rounded-xl font-extrabold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 mt-auto ${
                     tier.highlight
                       ? 'bg-black text-white hover:bg-neutral-800 shadow-lg'
