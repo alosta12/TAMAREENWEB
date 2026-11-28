@@ -1,7 +1,7 @@
 // Single source of truth for outbound links.
-// Paste the real store listing URLs here — every badge and "Download" button on the site uses them.
-export const APP_STORE_URL = 'https://apps.apple.com/app/tamareen/idXXXXXXXXXX'; // TODO: replace with real App Store link
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=XXXXXXXX'; // TODO: replace with real Play Store link
+// Store listings — every badge and "Download" button on the site uses these.
+export const APP_STORE_URL = 'https://apps.apple.com/lb/app/tamareen-fitness/id6760870297';
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.tamareen.tamareen';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/tamareen.app';
 export const SUPPORT_EMAIL = 'support@tamareen.app';
