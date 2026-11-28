@@ -8,6 +8,7 @@ import StudioCTA from './components/StudioCTA';
 import Footer from './components/Footer';
 import StudioLanding from './components/StudioLanding';
 import HowItWorks from './components/HowItWorks';
+import AppScreens from './components/AppScreens';
 import DownloadCTA from './components/DownloadCTA';
 
 // Lazy load the ChatWidget to improve initial page load performance
@@ -33,6 +34,7 @@ const App: React.FC = () => {
           <>
             <Hero />
             <HowItWorks />
+            <AppScreens />
             <Features />
             <Pricing />
             <StudioCTA onNavigate={navigateTo} />

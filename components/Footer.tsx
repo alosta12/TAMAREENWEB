@@ -16,7 +16,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="col-span-2 md:col-span-1">
              <div onClick={() => onNavigate('user')} className="inline-block cursor-pointer mb-6 group hover:opacity-90 transition-opacity">
                 {/* Increased height to h-24 (approx 96px) for massive footer logo */}
-                <Logo className="h-12 w-auto text-4xl" />
+                <Logo className="h-7 w-auto" />
               </div>
               <p className="text-neutral-500 text-sm leading-relaxed mb-6">
                 Redefining how you move. Join the movement and access the city's top fitness destinations with one wallet.

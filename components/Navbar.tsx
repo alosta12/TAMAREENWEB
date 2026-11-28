@@ -67,7 +67,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               onClick={handleLogoClick}
               className="flex-shrink-0 flex items-center cursor-pointer group transition-transform active:scale-95 z-[110]"
             >
-              <Logo className={`w-auto transition-all duration-500 ${isScrolled ? 'h-7 md:h-9' : 'h-10 sm:h-12 md:h-14'}`} />
+              <Logo className={`w-auto transition-all duration-500 ${isScrolled ? 'h-5 md:h-6' : 'h-6 sm:h-7 md:h-8'}`} />
             </div>
 
             {/* DESKTOP NAVIGATION */}

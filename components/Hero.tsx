@@ -1,71 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import StoreBadges from './StoreBadges';
-import Logo from './Logo';
+import PhoneFrame from './PhoneFrame';
 
 const marqueeItems = ['PILATES', 'REFORMER', 'YOGA', 'LAGREE', 'BOXING', 'STRENGTH', 'DANCE', 'CARDIO', 'TRAMPOLINE'];
-
-const classes = [
-  { name: 'Reformer Flow', studio: 'Verdun', time: '07:30', credits: 32, img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=400&auto=format&fit=crop' },
-  { name: 'Vinyasa Yoga', studio: 'Achrafieh', time: '09:00', credits: 22, img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=400&auto=format&fit=crop' },
-  { name: 'Boxing Burn', studio: 'Mar Mikhael', time: '18:15', credits: 26, img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=400&auto=format&fit=crop' },
-];
-
-const PhoneMockup: React.FC = () => (
-  <div className="relative w-[270px] h-[560px] md:w-[300px] md:h-[620px] bg-black rounded-[46px] border-[7px] border-neutral-800 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] overflow-hidden ring-1 ring-white/10">
-    {/* Dynamic island */}
-    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30" />
-    <div className="absolute inset-0 bg-[#0b0b0b] px-4 pt-12 pb-6 flex flex-col">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-black border border-white/10 flex items-center justify-center p-1.5"><Logo variant="icon" className="w-full h-full" /></div>
-          <div>
-          <p className="text-[10px] text-neutral-500 font-medium">Good morning</p>
-          <p className="text-white font-bold text-base leading-tight">Find your class</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full px-2.5 py-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
-          <span className="text-brand-500 text-[11px] font-bold">105 cr</span>
-        </div>
-      </div>
-
-      <div className="flex gap-1.5 mb-4 overflow-hidden">
-        {['All', 'Pilates', 'Yoga', 'Boxing'].map((c, i) => (
-          <span key={c} className={`text-[10px] font-semibold px-3 py-1.5 rounded-full whitespace-nowrap ${i === 0 ? 'bg-brand-500 text-black' : 'bg-white/5 text-neutral-400 border border-white/5'}`}>{c}</span>
-        ))}
-      </div>
-
-      <div className="space-y-2.5">
-        {classes.map((c) => (
-          <div key={c.name} className="flex items-center gap-3 bg-white/[0.04] border border-white/5 rounded-2xl p-2">
-            <img src={c.img} alt="" className="w-12 h-12 rounded-xl object-cover" loading="lazy" />
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-[12px] font-semibold truncate">{c.name}</p>
-              <p className="text-neutral-500 text-[10px] flex items-center gap-1"><MapPin className="w-2.5 h-2.5" />{c.studio} · <Clock className="w-2.5 h-2.5" />{c.time}</p>
-            </div>
-            <span className="text-brand-500 text-[11px] font-bold pr-1">{c.credits}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Booking confirmation card */}
-      <div className="mt-auto bg-brand-500 rounded-3xl p-4 text-black">
-        <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">You're booked</p>
-        <p className="font-bold text-sm mb-2">Reformer Flow · 07:30</p>
-        <div className="flex items-center justify-between">
-          <div className="flex gap-1">
-            {['4', '8', '2', '1', '7'].map((d, i) => (
-              <span key={i} className="w-7 h-9 bg-black text-brand-500 rounded-lg flex items-center justify-center font-bold text-base">{d}</span>
-            ))}
-          </div>
-          <span className="text-[9px] font-semibold leading-tight text-right opacity-70">Show at<br />reception</span>
-        </div>
-      </div>
-    </div>
-  </div>
-);
 
 const Hero: React.FC = () => {
   return (
@@ -117,8 +56,18 @@ const Hero: React.FC = () => {
           className="relative flex justify-center lg:justify-end pb-24 md:pb-32"
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[620px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.22)_0%,transparent_70%)]" />
-          <div className="relative lg:mr-8 rotate-[-3deg] hover:rotate-0 transition-transform duration-700">
-            <PhoneMockup />
+          <div className="relative lg:mr-28 w-[250px] md:w-[290px]">
+            <PhoneFrame
+              src="/screens/wallet.webp"
+              alt="Tamareen app — wallet"
+              className="absolute w-[82%] -right-[42%] top-[8%] rotate-[8deg] opacity-80 hidden sm:block"
+            />
+            <PhoneFrame
+              src="/screens/home.webp"
+              alt="Tamareen app — home screen"
+              className="relative w-full rotate-[-3deg] hover:rotate-0 transition-transform duration-700"
+              priority
+            />
           </div>
         </motion.div>
       </div>

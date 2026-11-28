@@ -16,6 +16,6 @@ export const detectStore = (): string | null => {
   return null;
 };
 
-// Brand assets — swap these for self-hosted files (e.g. '/brand/logo.png') once added to /public.
-export const LOGO_FULL_URL = 'https://i.imgur.com/PkLebdo.png';
-export const LOGO_ICON_URL = 'https://i.imgur.com/BaP54Ru.png';
+// Brand assets — self-hosted in /public/brand (from the official logo files).
+export const LOGO_FULL_URL = '/brand/tamareen-logo.svg';
+export const LOGO_ICON_URL = '/brand/tamareen-icon.svg';
