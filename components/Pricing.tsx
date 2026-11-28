@@ -93,7 +93,7 @@ const Pricing: React.FC = () => {
                         {tier.features[0]}
                     </div>
                     
-                    {/* Validity & Savings */}
+                    {/* Bonus credits */}
                     <div className={`text-sm space-y-1 ${tier.highlight ? 'text-black/80' : 'text-neutral-400'}`}>
                         {tier.features.slice(1, tier.features.length - 1).map((feature, i) => (
                            <p key={i} className={`font-bold ${tier.highlight ? 'text-black' : 'text-white'}`}>{feature}</p>

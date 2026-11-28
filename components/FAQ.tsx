@@ -35,10 +35,6 @@ export const faqs: FAQItem[] = [
     text: "No. There's no membership and no contract. Buy a credit pack when you need one and spend it on the classes you want, at any partner studio.",
   },
   {
-    question: 'Do credits expire?',
-    text: 'Yes. Each pack has its own validity period: Spark 30 days, Flow 60 days and Pulse 90 days.',
-  },
-  {
     question: 'How many classes can I book?',
     text: 'It depends on the activity. Typical ranges are pilates reformer 24–40 credits, boxing, strength and HIIT 20–36, premium specialty 32–48, yoga, mat and dance 16–28, and a gym day-pass 12–24. On average Spark covers 1–2 classes, Flow 3–5 and Pulse 7–10.',
     rich: (
