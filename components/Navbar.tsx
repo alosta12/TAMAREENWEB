@@ -71,14 +71,14 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             </div>
 
             {/* DESKTOP NAVIGATION */}
-            <div className="hidden lg:flex items-center space-x-12">
-              <div className="flex items-center space-x-10">
+            <div className="hidden xl:flex items-center gap-8 2xl:gap-12 ml-10">
+              <div className="flex items-center gap-7 2xl:gap-10">
                 {navLinks.map((link) => (
                   <a
                     key={link.name}
                     href={link.href}
                     onClick={() => onNavigate('user')}
-                    className="text-neutral-400 hover:text-white transition-colors text-xs font-extrabold uppercase tracking-[0.2em]"
+                    className="text-neutral-400 hover:text-white transition-colors text-xs font-extrabold uppercase tracking-[0.2em] whitespace-nowrap"
                   >
                     {link.name}
                   </a>
@@ -88,10 +88,10 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               <div className="h-10 w-px bg-white/10"></div>
 
               {/* STUDIO OWNER SPECIFIC SECTION */}
-              <div className="flex items-center space-x-6">
+              <div className="flex items-center gap-4">
                 <button
                   onClick={() => onNavigate('studio')}
-                  className={`group relative flex flex-col items-start bg-white/5 hover:bg-brand-500/10 border border-brand-500/30 hover:border-brand-500 transition-all ${isScrolled ? 'px-4 py-2 rounded-xl' : 'px-6 py-3.5 rounded-2xl'}`}
+                  className={`group relative flex flex-col items-start whitespace-nowrap bg-white/5 hover:bg-brand-500/10 border border-brand-500/30 hover:border-brand-500 transition-all ${isScrolled ? 'px-4 py-2 rounded-xl' : 'px-6 py-3.5 rounded-2xl'}`}
                 >
                   <span className={`flex items-center gap-2 font-extrabold text-brand-500 uppercase tracking-[0.25em] transition-all ${isScrolled ? 'text-[8px] mb-0.5' : 'text-[10px] mb-1'}`}>
                     <Building2 className={isScrolled ? "w-3 h-3" : "w-3.5 h-3.5"} /> Studio Owners Only
@@ -103,7 +103,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
 
                 <button 
                   onClick={handleDownload}
-                  className={`bg-brand-500 hover:bg-brand-400 text-black font-extrabold uppercase tracking-widest shadow-[0_0_30px_rgba(171,226,37,0.3)] hover:shadow-[0_0_60px_rgba(171,226,37,0.6)] transform hover:-translate-y-1 transition-all ${isScrolled ? 'px-6 py-2.5 rounded-xl text-xs' : 'px-10 py-4 rounded-2xl text-sm'}`}
+                  className={`whitespace-nowrap bg-brand-500 hover:bg-brand-400 text-black font-extrabold uppercase tracking-widest shadow-[0_0_30px_rgba(171,226,37,0.3)] hover:shadow-[0_0_60px_rgba(171,226,37,0.6)] transform hover:-translate-y-1 transition-all ${isScrolled ? 'px-6 py-2.5 rounded-xl text-xs' : 'px-10 py-4 rounded-2xl text-sm'}`}
                 >
                   Download App
                 </button>
@@ -111,7 +111,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             </div>
 
             {/* MOBILE NAVIGATION BUTTONS */}
-            <div className="lg:hidden z-[110] flex items-center gap-4">
+            <div className="xl:hidden z-[110] flex items-center gap-4">
                <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   className="text-white p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 active:scale-90 transition-all flex items-center justify-center"
@@ -132,7 +132,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black z-[90] lg:hidden flex flex-col overflow-y-auto scrollbar-hide"
+            className="fixed inset-0 bg-black z-[90] xl:hidden flex flex-col overflow-y-auto scrollbar-hide"
           >
              <div className="flex flex-col p-6 pt-28 pb-12 min-h-full max-w-lg mx-auto w-full">
                 {/* Studio Section - Top of Mobile Menu */}

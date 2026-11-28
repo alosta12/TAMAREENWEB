@@ -31,7 +31,7 @@ const Hero: React.FC = () => {
             <span className="text-[11px] md:text-xs font-semibold text-white tracking-wide">Now live on iOS & Android · Beirut</span>
           </div>
 
-          <h1 className="text-[52px] leading-[0.95] sm:text-7xl md:text-8xl font-extrabold tracking-[-0.04em] text-white mb-6">
+          <h1 className="text-[52px] leading-[0.95] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-extrabold tracking-[-0.04em] text-white mb-6">
             Train<br className="hidden lg:block" /> <span className="text-brand-500">your way.</span>
           </h1>
 
@@ -56,11 +56,11 @@ const Hero: React.FC = () => {
           className="relative flex justify-center lg:justify-end pb-24 md:pb-32"
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[620px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.22)_0%,transparent_70%)]" />
-          <div className="relative lg:mr-28 w-[250px] md:w-[290px]">
+          <div className="relative xl:mr-36 2xl:mr-28 w-[250px] md:w-[290px]">
             <PhoneFrame
               src="/screens/wallet.webp"
               alt="Tamareen app — wallet"
-              className="absolute w-[82%] -right-[42%] top-[8%] rotate-[8deg] opacity-80 hidden sm:block"
+              className="absolute w-[82%] -right-[36%] top-[8%] rotate-[8deg] opacity-80 hidden xl:block"
             />
             <PhoneFrame
               src="/screens/home.webp"
