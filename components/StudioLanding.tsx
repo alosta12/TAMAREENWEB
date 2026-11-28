@@ -1,4 +1,5 @@
 import React from 'react';
+import DashboardPreview from './DashboardPreview';
 import { ArrowRight, BarChart3, Users, ShieldCheck, DollarSign, Settings, Globe, CheckCircle2, Activity } from 'lucide-react';
 
 const StudioLanding: React.FC = () => {
@@ -34,6 +35,29 @@ const StudioLanding: React.FC = () => {
               </button>
             </div>
          </div>
+      </section>
+
+      {/* 1.5 PARTNER DASHBOARD */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/5">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+            <span className="text-brand-500 font-semibold tracking-[0.2em] uppercase text-xs">Your partner dashboard</span>
+            <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05]">
+              Everything about your studio, <span className="text-brand-500">in one place.</span>
+            </h2>
+            <p className="mt-4 text-neutral-400 text-base md:text-lg leading-relaxed">
+              Every partner studio gets its own dashboard. Add and manage your classes, see who booked, check members in with their 5-digit code, and follow your earnings and payouts in real time.
+            </p>
+          </div>
+          <DashboardPreview />
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
+            {['Add & edit classes', 'Live bookings', 'Code check-in', 'Earnings & payouts'].map((t) => (
+              <div key={t} className="flex items-center justify-center gap-2 bg-neutral-900 border border-white/10 rounded-xl px-3 py-3 text-xs md:text-sm font-semibold text-white">
+                <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0" /> {t}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 2. VALUE PROPOSITION */}

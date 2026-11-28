@@ -1,4 +1,4 @@
-import React, { useState, Suspense } from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -11,8 +11,6 @@ import HowItWorks from './components/HowItWorks';
 import AppScreens from './components/AppScreens';
 import DownloadCTA from './components/DownloadCTA';
 
-// Lazy load the ChatWidget to improve initial page load performance
-const ChatWidget = React.lazy(() => import('./components/ChatWidget'));
 
 type Page = 'user' | 'studio';
 
@@ -40,9 +38,6 @@ const App: React.FC = () => {
             <StudioCTA onNavigate={navigateTo} />
             <FAQ />
             <DownloadCTA />
-            <Suspense fallback={null}>
-              <ChatWidget />
-            </Suspense>
           </>
         ) : (
           <StudioLanding />

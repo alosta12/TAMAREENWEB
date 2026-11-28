@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, BarChart3, Users, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import DashboardPreview from './DashboardPreview';
 
 interface StudioCTAProps {
   onNavigate: (page: 'user' | 'studio') => void;
@@ -20,7 +21,7 @@ const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
                 Grow Your Studio <br/> With Us.
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-                Join Tamareen and bring more members into your classes — without extra marketing costs.
+                Join Tamareen and bring more members into your classes — without extra marketing costs. Every partner gets their own dashboard to manage classes, check-ins and earnings.
               </p>
               
               <button 
@@ -31,43 +32,7 @@ const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-               {/* Benefit 1 */}
-               <div className="bg-black/40 backdrop-blur-sm p-6 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 bg-brand-500/20 text-brand-500 rounded-full flex items-center justify-center mb-4">
-                    <BarChart3 className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold mb-2">Guaranteed Payouts</h4>
-                  <p className="text-neutral-500 text-sm">Predictable wholesale pricing for every spot filled.</p>
-               </div>
-
-               {/* Benefit 2 */}
-               <div className="bg-black/40 backdrop-blur-sm p-6 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 bg-brand-500/20 text-brand-500 rounded-full flex items-center justify-center mb-4">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold mb-2">New Clients</h4>
-                  <p className="text-neutral-500 text-sm">Fill empty spots without discounting publicly. No upfront cost.</p>
-               </div>
-
-                {/* Benefit 3 */}
-                <div className="bg-black/40 backdrop-blur-sm p-6 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 bg-brand-500/20 text-brand-500 rounded-full flex items-center justify-center mb-4">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold mb-2">Verified Check-Ins</h4>
-                  <p className="text-neutral-500 text-sm">Secure 5-digit code system ensures accurate attendance.</p>
-               </div>
-
-                {/* Benefit 4 */}
-                <div className="bg-black/40 backdrop-blur-sm p-6 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 bg-brand-500/20 text-brand-500 rounded-full flex items-center justify-center mb-4">
-                    <BarChart3 className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-white font-bold mb-2">Zero Setup Effort</h4>
-                  <p className="text-neutral-500 text-sm">We assist in adding your classes. Full analytics dashboard included.</p>
-               </div>
-            </div>
+            <DashboardPreview compact />
           </div>
         </div>
       </div>

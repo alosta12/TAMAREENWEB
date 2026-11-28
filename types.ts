@@ -1,12 +1,5 @@
 import React from 'react';
 
-export interface ChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  timestamp: Date;
-}
-
 export interface FeatureProps {
   title: string;
   description: string;
