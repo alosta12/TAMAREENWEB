@@ -7,6 +7,8 @@ import FAQ from './components/FAQ';
 import StudioCTA from './components/StudioCTA';
 import Footer from './components/Footer';
 import StudioLanding from './components/StudioLanding';
+import HowItWorks from './components/HowItWorks';
+import DownloadCTA from './components/DownloadCTA';
 
 // Lazy load the ChatWidget to improve initial page load performance
 const ChatWidget = React.lazy(() => import('./components/ChatWidget'));
@@ -23,17 +25,19 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 selection:bg-brand-500/30 selection:text-brand-200 font-sans">
+    <div className="min-h-screen bg-black selection:bg-brand-500/30 selection:text-brand-200 font-sans">
       <Navbar onNavigate={navigateTo} />
       
       <main>
         {currentPage === 'user' ? (
           <>
             <Hero />
+            <HowItWorks />
             <Features />
             <Pricing />
             <StudioCTA onNavigate={navigateTo} />
             <FAQ />
+            <DownloadCTA />
             <Suspense fallback={null}>
               <ChatWidget />
             </Suspense>

@@ -16,7 +16,7 @@ const StudioLanding: React.FC = () => {
                 <span className="text-xs font-bold text-white tracking-wide uppercase">For Gym Owners & Studios</span>
             </div>
 
-            <h1 className="text-4xl md:text-7xl font-black tracking-tighter mb-6 leading-[0.95]">
+            <h1 className="text-4xl md:text-7xl font-extrabold tracking-tighter mb-6 leading-[0.95]">
               GROW YOUR STUDIO <br/>
               <span className="text-brand-500">WITH TAMAREEN.</span>
             </h1>
@@ -26,7 +26,7 @@ const StudioLanding: React.FC = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="w-full sm:w-auto px-8 py-3.5 bg-brand-500 text-black font-black uppercase tracking-wide rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm md:text-base flex items-center justify-center gap-2">
+              <button className="w-full sm:w-auto px-8 py-3.5 bg-brand-500 text-black font-extrabold uppercase tracking-wide rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm md:text-base flex items-center justify-center gap-2">
                 Become a Partner <ArrowRight className="w-4 h-4" />
               </button>
               <button className="w-full sm:w-auto px-8 py-3.5 bg-neutral-900 border border-white/10 text-white font-bold uppercase tracking-wide rounded-xl hover:bg-neutral-800 transition-all text-sm md:text-base">
@@ -39,7 +39,7 @@ const StudioLanding: React.FC = () => {
       {/* 2. VALUE PROPOSITION */}
       <section className="py-12 border-b border-white/5 bg-neutral-900/30">
         <div className="max-w-6xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight mb-4 text-white">
+          <h2 className="text-2xl md:text-3xl font-extrabold uppercase tracking-tight mb-4 text-white">
             More Clients. <span className="text-brand-500">Zero Admin.</span> Guaranteed Revenue.
           </h2>
           <p className="text-neutral-400 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
@@ -52,7 +52,7 @@ const StudioLanding: React.FC = () => {
       {/* 2.5 STUDIO VIBE - Gallery Slider */}
       <section className="py-12 bg-black border-b border-white/5 overflow-hidden">
         <div className="px-4 sm:px-6 lg:px-8 mb-8 flex items-center justify-between">
-            <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter">The Vibe</h2>
+            <h2 className="text-3xl font-extrabold text-white uppercase tracking-tighter">The Vibe</h2>
             <div className="md:hidden flex items-center gap-1 text-[10px] text-brand-500 font-bold uppercase tracking-widest animate-pulse">
                 <span>Swipe</span> <ArrowRight className="w-3 h-3" />
             </div>
@@ -98,7 +98,7 @@ const StudioLanding: React.FC = () => {
                         <p className="text-brand-500 font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1">
                             {item.sub}
                         </p>
-                        <h3 className="text-4xl md:text-5xl font-black text-white uppercase italic tracking-tighter leading-none">{item.text}</h3>
+                        <h3 className="text-4xl md:text-5xl font-extrabold text-white uppercase tracking-tighter leading-none">{item.text}</h3>
                     </div>
                 </div>
             ))}
@@ -151,7 +151,7 @@ const StudioLanding: React.FC = () => {
                 <div className="w-12 h-12 bg-neutral-800 rounded-xl flex items-center justify-center mb-4 group-hover:bg-brand-500 group-hover:text-black transition-all text-brand-500">
                   <item.icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-white uppercase italic">{item.title}</h3>
+                <h3 className="text-lg font-bold mb-2 text-white uppercase">{item.title}</h3>
                 <p className="text-neutral-400 text-sm leading-relaxed">
                   {item.desc}
                 </p>
@@ -164,7 +164,7 @@ const StudioLanding: React.FC = () => {
       <section className="py-12 bg-neutral-900 border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-                 <h2 className="text-3xl md:text-4xl font-black text-white uppercase italic">How It Works</h2>
+                 <h2 className="text-3xl md:text-4xl font-extrabold text-white uppercase">How It Works</h2>
             </div>
             
             <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 md:flex-row md:gap-8 md:pb-0 scrollbar-hide">
@@ -174,9 +174,9 @@ const StudioLanding: React.FC = () => {
                     { step: "03", title: "Go Live", desc: "We upload your schedule. Users book instantly. You get paid." }
                 ].map((item, i) => (
                     <div key={i} className="flex-shrink-0 w-[80vw] md:flex-1 snap-center bg-black p-8 rounded-[32px] border border-white/10 relative overflow-hidden group hover:border-brand-500/30 transition-colors">
-                        <span className="text-8xl font-black text-neutral-800 absolute -bottom-8 -right-4 select-none opacity-50 group-hover:text-neutral-700 transition-colors">{item.step}</span>
+                        <span className="text-8xl font-extrabold text-neutral-800 absolute -bottom-8 -right-4 select-none opacity-50 group-hover:text-neutral-700 transition-colors">{item.step}</span>
                         <div className="text-brand-500 text-xs font-bold uppercase tracking-widest mb-2">Step {item.step}</div>
-                        <h3 className="text-xl font-black text-white mb-3 uppercase italic">{item.title}</h3>
+                        <h3 className="text-xl font-extrabold text-white mb-3 uppercase">{item.title}</h3>
                         <p className="text-neutral-400 text-sm relative z-10 leading-relaxed">{item.desc}</p>
                     </div>
                 ))}
@@ -201,7 +201,7 @@ const StudioLanding: React.FC = () => {
       {/* 6. PRICING FOR STUDIOS */}
       <section className="py-16 bg-brand-500 text-black text-center relative overflow-hidden">
           <div className="max-w-3xl mx-auto px-4 relative z-10">
-              <h2 className="text-3xl md:text-5xl font-black uppercase italic mb-6">Simple Pricing</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase mb-6">Simple Pricing</h2>
               <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 mb-10 text-sm md:text-base font-bold">
                   <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5" /> No Monthly Fees</div>
                   <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5" /> No Setup Fees</div>
@@ -221,11 +221,11 @@ const StudioLanding: React.FC = () => {
       {/* 7. FINAL CTA */}
       <section className="py-20 bg-black text-center">
           <div className="max-w-3xl mx-auto px-4">
-              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-8 uppercase italic">
+              <h2 className="text-4xl md:text-6xl font-extrabold text-white tracking-tighter mb-8 uppercase">
                   Ready to Grow <br/> <span className="text-brand-500">Your Studio?</span>
               </h2>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button className="w-full sm:w-auto px-10 py-4 bg-brand-500 text-black font-black uppercase tracking-widest rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm">
+                <button className="w-full sm:w-auto px-10 py-4 bg-brand-500 text-black font-extrabold uppercase tracking-widest rounded-xl hover:bg-brand-400 transition-all hover:shadow-[0_0_30px_rgba(171,226,37,0.4)] text-sm">
                     Become a Partner
                 </button>
                 <button className="w-full sm:w-auto px-10 py-4 bg-neutral-900 border border-white/20 text-white font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-800 transition-all text-sm">

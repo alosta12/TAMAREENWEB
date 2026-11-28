@@ -48,7 +48,7 @@ const Pricing: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
                 <span className="text-brand-500 font-bold tracking-widest uppercase text-sm mb-2 block">Tamareen Pricing & Packages</span>
-                <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase italic leading-[0.9]">
+                <h2 className="text-5xl md:text-7xl font-extrabold text-white tracking-tighter uppercase leading-[0.9]">
                     TOP UP <br/> <span className="text-brand-500">& TRAIN.</span>
                 </h2>
             </div>
@@ -70,15 +70,15 @@ const Pricing: React.FC = () => {
             >
               {/* MOST POPULAR TAG */}
                {tier.highlight && (
-                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-white text-black text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-full shadow-xl border border-black/10 z-20 whitespace-nowrap">
+                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-white text-black text-[10px] font-extrabold uppercase tracking-[0.2em] px-4 py-2 rounded-full shadow-xl border border-black/10 z-20 whitespace-nowrap">
                        Most Popular
                    </div>
                )}
 
               <div className="flex flex-col h-full">
                  <div className="mb-4">
-                    <h3 className={`text-xl font-black uppercase italic mb-1 ${tier.highlight ? 'text-black' : 'text-white'}`}>{tier.name}</h3>
-                    <span className={`text-4xl font-black tracking-tighter ${tier.highlight ? 'text-black' : 'text-white'}`}>{tier.price}</span>
+                    <h3 className={`text-xl font-extrabold uppercase mb-1 ${tier.highlight ? 'text-black' : 'text-white'}`}>{tier.name}</h3>
+                    <span className={`text-4xl font-extrabold tracking-tighter ${tier.highlight ? 'text-black' : 'text-white'}`}>{tier.price}</span>
                  </div>
                 
                 {/* Features List */}
@@ -103,7 +103,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <button
-                  className={`w-full py-3.5 rounded-xl font-black text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 mt-auto ${
+                  className={`w-full py-3.5 rounded-xl font-extrabold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 mt-auto ${
                     tier.highlight
                       ? 'bg-black text-white hover:bg-neutral-800 shadow-lg'
                       : 'bg-white text-black hover:bg-brand-500 hover:text-black border border-transparent'

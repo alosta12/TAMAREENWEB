@@ -77,14 +77,14 @@ const Logo: React.FC<LogoProps> = ({ className = "", variant = 'full', colored =
   // 3. FALLBACK TEXT LOGO (Shown if images are missing or failed to load)
   return (
     <div className={`flex items-center gap-[0.1em] select-none ${className}`}>
-      <span className={`font-black tracking-tighter leading-none ${textColor}`}>TAMAR</span>
+      <span className={`font-extrabold tracking-tighter leading-none ${textColor}`}>TAMAR</span>
       {/* Scalable Icon container relative to text size */}
       <div className="flex flex-col justify-center gap-[0.2em] h-[0.75em] w-[0.75em] mx-[0.05em]">
           <div className={`h-[0.18em] w-full ${barColor} rounded-sm`}></div>
           <div className={`h-[0.18em] w-full ${barColor} rounded-sm`}></div>
           <div className={`h-[0.18em] w-full ${barColor} rounded-sm`}></div>
       </div>
-      <span className={`font-black tracking-tighter leading-none ${textColor}`}>N</span>
+      <span className={`font-extrabold tracking-tighter leading-none ${textColor}`}>N</span>
     </div>
   );
 };

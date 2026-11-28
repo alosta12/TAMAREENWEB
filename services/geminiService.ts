@@ -1,10 +1,17 @@
 import { GoogleGenAI } from "@google/genai";
 
-// Initialize Gemini Client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Lazily create the Gemini client so a missing key can never crash the page.
+let ai: GoogleGenAI | null = null;
+const getClient = (): GoogleGenAI | null => {
+  if (ai) return ai;
+  const key = process.env.API_KEY;
+  if (!key) return null;
+  ai = new GoogleGenAI({ apiKey: key });
+  return ai;
+};
 
 const SYSTEM_INSTRUCTION = `
-You are the energetic and helpful AI support agent for "Tamareen", a premium fitness app launching soon in Lebanon.
+You are the energetic and helpful AI support agent for "Tamareen", a premium fitness app now live in Beirut, Lebanon on the App Store and Google Play.
 Tamareen is NOT a subscription membership. It uses a credit bundle system (Smart Wallet).
 Users buy credits and spend them at any partner gym, studio, or wellness center.
 
@@ -47,7 +54,11 @@ export const sendMessageToAgent = async (
   try {
     const model = 'gemini-2.5-flash';
 
-    const chat = ai.chats.create({
+    const client = getClient();
+    if (!client) {
+      return "Chat is taking a breather right now. Reach us on WhatsApp (+961 76 514 046) or support@tamareen.app 💪";
+    }
+    const chat = client.chats.create({
       model: model,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,

@@ -1,130 +1,138 @@
 import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { MapPin, Clock, Star } from 'lucide-react';
+import StoreBadges from './StoreBadges';
 
-const Hero: React.FC = () => {
-  const marqueeItems = ["YOGA", "BOXING", "HIIT", "PILATES", "CROSSFIT", "DANCE", "GYM", "SWIMMING", "SPINNING", "RECOVERY"];
+const marqueeItems = ['PILATES', 'REFORMER', 'YOGA', 'LAGREE', 'BOXING', 'STRENGTH', 'DANCE', 'CARDIO', 'TRAMPOLINE'];
 
-  return (
-    <section className="relative pt-28 md:pt-32 pb-0 overflow-hidden bg-black flex flex-col items-center">
-      {/* Dynamic Background - Optimized: Switched from Blur to Radial Gradient for mobile performance */}
-      <div className="absolute top-0 left-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.15)_0%,transparent_70%)]" />
-        <div className="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent z-10" />
+const classes = [
+  { name: 'Reformer Flow', studio: 'Verdun', time: '07:30', credits: 32, img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=400&auto=format&fit=crop' },
+  { name: 'Vinyasa Yoga', studio: 'Achrafieh', time: '09:00', credits: 22, img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=400&auto=format&fit=crop' },
+  { name: 'Boxing Burn', studio: 'Mar Mikhael', time: '18:15', credits: 26, img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=400&auto=format&fit=crop' },
+];
+
+const PhoneMockup: React.FC = () => (
+  <div className="relative w-[270px] h-[560px] md:w-[300px] md:h-[620px] bg-black rounded-[46px] border-[7px] border-neutral-800 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] overflow-hidden ring-1 ring-white/10">
+    {/* Dynamic island */}
+    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30" />
+    <div className="absolute inset-0 bg-[#0b0b0b] px-4 pt-12 pb-6 flex flex-col">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <p className="text-[10px] text-neutral-500 font-medium">Good morning</p>
+          <p className="text-white font-bold text-base leading-tight">Find your class</p>
+        </div>
+        <div className="flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full px-2.5 py-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
+          <span className="text-brand-500 text-[11px] font-bold">105 cr</span>
+        </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-        
-        {/* Main Content */}
+      <div className="flex gap-1.5 mb-4 overflow-hidden">
+        {['All', 'Pilates', 'Yoga', 'Boxing'].map((c, i) => (
+          <span key={c} className={`text-[10px] font-semibold px-3 py-1.5 rounded-full whitespace-nowrap ${i === 0 ? 'bg-brand-500 text-black' : 'bg-white/5 text-neutral-400 border border-white/5'}`}>{c}</span>
+        ))}
+      </div>
+
+      <div className="space-y-2.5">
+        {classes.map((c) => (
+          <div key={c.name} className="flex items-center gap-3 bg-white/[0.04] border border-white/5 rounded-2xl p-2">
+            <img src={c.img} alt="" className="w-12 h-12 rounded-xl object-cover" loading="lazy" />
+            <div className="flex-1 min-w-0">
+              <p className="text-white text-[12px] font-semibold truncate">{c.name}</p>
+              <p className="text-neutral-500 text-[10px] flex items-center gap-1"><MapPin className="w-2.5 h-2.5" />{c.studio} · <Clock className="w-2.5 h-2.5" />{c.time}</p>
+            </div>
+            <span className="text-brand-500 text-[11px] font-bold pr-1">{c.credits}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Booking confirmation card */}
+      <div className="mt-auto bg-brand-500 rounded-3xl p-4 text-black">
+        <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">You're booked</p>
+        <p className="font-bold text-sm mb-2">Reformer Flow · 07:30</p>
+        <div className="flex items-center justify-between">
+          <div className="flex gap-1">
+            {['4', '8', '2', '1', '7'].map((d, i) => (
+              <span key={i} className="w-7 h-9 bg-black text-brand-500 rounded-lg flex items-center justify-center font-bold text-base">{d}</span>
+            ))}
+          </div>
+          <span className="text-[9px] font-semibold leading-tight text-right opacity-70">Show at<br />reception</span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const Hero: React.FC = () => {
+  return (
+    <section className="relative pt-32 md:pt-40 pb-0 overflow-hidden bg-black">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-40 right-[-10%] w-[900px] h-[900px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.16)_0%,transparent_65%)]" />
+        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-8 items-center">
+        {/* Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col items-center"
+          className="text-center lg:text-left"
         >
-          {/* Headline */}
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white mb-6 md:mb-10 leading-[0.9]">
-            TRAIN <br className="md:hidden" />
-            <span className="text-brand-500">YOUR WAY.</span>
-          </h1>
-          
-          {/* Micro-benefits - Cleaned up spacing */}
-          <div className="flex flex-wrap justify-center gap-3 md:gap-8 mb-8 md:mb-20 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest">
-            <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-              <CheckCircle2 className="w-4 h-4 text-brand-500" /> Train anywhere
-            </div>
-            <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-              <CheckCircle2 className="w-4 h-4 text-brand-500" /> Intelligent workout logic
-            </div>
-            <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-              <CheckCircle2 className="w-4 h-4 text-brand-500" /> No hidden fees
-            </div>
+          <div className="inline-flex items-center gap-2 mb-7 px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full">
+            <span className="relative flex w-2 h-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75 animate-ping" />
+              <span className="relative inline-flex w-2 h-2 rounded-full bg-brand-500" />
+            </span>
+            <span className="text-[11px] md:text-xs font-semibold text-white tracking-wide">Now live on iOS & Android · Beirut</span>
           </div>
 
-          {/* Phone Mockup - Cleaned up negative margin for mobile */}
-          <motion.div 
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative z-20 mt-2 md:mt-[-20px] w-full max-w-[320px] md:max-w-none"
-          >
-             {/* Glow behind phone - Optimized */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[500px] md:w-[350px] md:h-[600px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.2)_0%,transparent_70%)] -z-10" />
+          <h1 className="text-[52px] leading-[0.95] sm:text-7xl md:text-8xl font-extrabold tracking-[-0.04em] text-white mb-6">
+            Train<br className="hidden lg:block" /> <span className="text-brand-500">your way.</span>
+          </h1>
 
-            {/* Phone Frame */}
-            <div className="relative w-[260px] h-[520px] md:w-[340px] md:h-[680px] bg-black rounded-[40px] md:rounded-[45px] border-[6px] md:border-[8px] border-neutral-800 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden mx-auto ring-1 ring-white/10">
-                
-                {/* Status Bar */}
-                <div className="absolute top-0 w-full h-12 px-6 flex justify-between items-center z-30 pt-4">
-                    <span className="text-[12px] font-bold text-white">9:41</span>
-                    <div className="flex space-x-1.5">
-                        <div className="w-3 h-3 rounded-full bg-white"></div>
-                        <div className="w-3 h-3 rounded-full bg-white/50"></div>
-                        <div className="w-3 h-3 rounded-full bg-white/30"></div>
-                    </div>
-                </div>
+          <p className="text-neutral-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
+            One credit wallet for Beirut's best boutique studios. Pilates, yoga, boxing and more — book in seconds, no memberships, no contracts.
+          </p>
 
-                {/* App Content: Splash Screen */}
-                <div className="flex-1 relative flex flex-col h-full">
-                    {/* Background Image */}
-                    <div className="absolute inset-0 z-0">
-                        <img 
-                            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" 
-                            className="w-full h-full object-cover grayscale brightness-75 contrast-125" 
-                            alt="Fitness Background" 
-                            loading="eager"
-                            fetchPriority="high"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
-                        <div className="absolute inset-0 bg-brand-900/10 mix-blend-overlay"></div>
-                    </div>
+          <StoreBadges size="lg" align="start" className="justify-center lg:justify-start mb-10" />
 
-                    <div className="relative z-10 flex-1 flex flex-col px-6 md:px-8 justify-center items-center">
-                        {/* Title */}
-                        <div className="mb-6 text-center">
-                             <h2 className="text-4xl md:text-5xl font-black text-white leading-[0.85] tracking-tighter mb-1 drop-shadow-lg">
-                                ALL GYMS.
-                             </h2>
-                             <h2 className="text-4xl md:text-5xl font-black text-brand-500 leading-[0.85] tracking-tighter drop-shadow-[0_0_15px_rgba(171,226,37,0.5)]">
-                                ONE APP.
-                             </h2>
-                        </div>
+          <div className="flex items-center justify-center lg:justify-start gap-6 text-sm text-neutral-500">
+            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-brand-500 fill-current" /> Boutique studios across Beirut</div>
+            <div className="hidden sm:block w-px h-4 bg-white/10" />
+            <div className="hidden sm:block">Pay per class with credits</div>
+          </div>
+        </motion.div>
 
-                        {/* Pagination */}
-                        <div className="flex space-x-2">
-                             <div className="h-1.5 w-8 rounded-full bg-brand-500"></div>
-                             <div className="h-1.5 w-2 rounded-full bg-white/30"></div>
-                             <div className="h-1.5 w-2 rounded-full bg-white/30"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                {/* Home Indicator */}
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/30 rounded-full z-30"></div>
-            </div>
-          </motion.div>
+        {/* Phone */}
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="relative flex justify-center lg:justify-end pb-24 md:pb-32"
+        >
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[620px] bg-[radial-gradient(circle_at_center,rgba(171,226,37,0.22)_0%,transparent_70%)]" />
+          <div className="relative lg:mr-8 rotate-[-3deg] hover:rotate-0 transition-transform duration-700">
+            <PhoneMockup />
+          </div>
         </motion.div>
       </div>
 
-      {/* Marquee Strip - Positioned behind/bottom */}
-      <div className="w-full bg-brand-500 py-3 md:py-4 overflow-hidden relative z-10 transform -rotate-1 border-y-4 border-black mt-[-40px] md:mt-[-80px]">
+      {/* Marquee */}
+      <div className="w-full bg-brand-500 py-3 md:py-4 overflow-hidden relative z-20 -rotate-1 border-y-4 border-black -mt-16 md:-mt-24">
         <div className="flex animate-marquee whitespace-nowrap will-change-transform">
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-            <span key={i} className="text-xl md:text-4xl font-black text-black mx-4 md:mx-10 tracking-tighter uppercase italic">
-              {item} •
+          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="text-xl md:text-3xl font-extrabold text-black mx-5 md:mx-9 tracking-tight uppercase">
+              {item} <span className="opacity-40 ml-5 md:ml-9">✦</span>
             </span>
           ))}
         </div>
       </div>
 
       <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          animation: marquee 20s linear infinite;
-        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { animation: marquee 30s linear infinite; }
       `}</style>
     </section>
   );

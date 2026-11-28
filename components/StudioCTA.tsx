@@ -16,7 +16,7 @@ const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
             <div>
               <span className="text-brand-500 font-bold tracking-widest uppercase text-sm mb-4 block">For Gym Owners</span>
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
                 Grow Your Studio <br/> With Us.
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
@@ -25,7 +25,7 @@ const StudioCTA: React.FC<StudioCTAProps> = ({ onNavigate }) => {
               
               <button 
                 onClick={() => onNavigate('studio')}
-                className="bg-white text-black hover:bg-brand-500 transition-colors px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wide flex items-center gap-2"
+                className="bg-white text-black hover:bg-brand-500 transition-colors px-8 py-4 rounded-xl font-extrabold text-sm uppercase tracking-wide flex items-center gap-2"
               >
                 Partner With Us <ArrowRight className="w-4 h-4" />
               </button>

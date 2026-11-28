@@ -89,7 +89,7 @@ const FAQ: React.FC = () => {
            <div className="w-12 h-12 bg-neutral-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/5">
               <HelpCircle className="w-6 h-6 text-brand-500" />
            </div>
-          <h2 className="text-3xl font-black text-white mb-4">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-extrabold text-white mb-4">Frequently Asked Questions</h2>
           <p className="text-neutral-400">Everything you need to know about credits, booking, and check-ins.</p>
         </div>
 

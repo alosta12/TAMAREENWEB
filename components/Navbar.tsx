@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu as MenuIcon, X, ArrowRight, Building2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
+import { detectStore } from '../config/links';
 
 interface NavbarProps {
   onNavigate: (page: 'user' | 'studio') => void;
@@ -29,13 +30,20 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   }, [mobileMenuOpen]);
 
   const navLinks = [
+    { name: 'How it works', href: '#how' },
     { name: 'Features', href: '#features' },
     { name: 'Pricing', href: '#pricing' },
     { name: 'FAQ', href: '#faq' },
   ];
 
   const handleDownload = () => {
-    window.open('https://apps.apple.com', '_blank');
+    const store = detectStore();
+    if (store) {
+      window.open(store, '_blank', 'noopener');
+      return;
+    }
+    onNavigate('user');
+    setTimeout(() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }), 50);
   };
 
   const handleLogoClick = () => {
@@ -70,7 +78,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                     key={link.name}
                     href={link.href}
                     onClick={() => onNavigate('user')}
-                    className="text-neutral-400 hover:text-white transition-colors text-xs font-black uppercase tracking-[0.2em]"
+                    className="text-neutral-400 hover:text-white transition-colors text-xs font-extrabold uppercase tracking-[0.2em]"
                   >
                     {link.name}
                   </a>
@@ -85,17 +93,17 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('studio')}
                   className={`group relative flex flex-col items-start bg-white/5 hover:bg-brand-500/10 border border-brand-500/30 hover:border-brand-500 transition-all ${isScrolled ? 'px-4 py-2 rounded-xl' : 'px-6 py-3.5 rounded-2xl'}`}
                 >
-                  <span className={`flex items-center gap-2 font-black text-brand-500 uppercase tracking-[0.25em] transition-all ${isScrolled ? 'text-[8px] mb-0.5' : 'text-[10px] mb-1'}`}>
+                  <span className={`flex items-center gap-2 font-extrabold text-brand-500 uppercase tracking-[0.25em] transition-all ${isScrolled ? 'text-[8px] mb-0.5' : 'text-[10px] mb-1'}`}>
                     <Building2 className={isScrolled ? "w-3 h-3" : "w-3.5 h-3.5"} /> Studio Owners Only
                   </span>
-                  <span className={`text-white font-black uppercase tracking-tight leading-tight group-hover:text-brand-500 transition-colors ${isScrolled ? 'text-sm' : 'text-xl'}`}>
+                  <span className={`text-white font-extrabold uppercase tracking-tight leading-tight group-hover:text-brand-500 transition-colors ${isScrolled ? 'text-sm' : 'text-xl'}`}>
                     Partner With Us
                   </span>
                 </button>
 
                 <button 
                   onClick={handleDownload}
-                  className={`bg-brand-500 hover:bg-brand-400 text-black font-black uppercase tracking-widest shadow-[0_0_30px_rgba(171,226,37,0.3)] hover:shadow-[0_0_60px_rgba(171,226,37,0.6)] transform hover:-translate-y-1 transition-all ${isScrolled ? 'px-6 py-2.5 rounded-xl text-xs' : 'px-10 py-4.5 rounded-2xl text-sm'}`}
+                  className={`bg-brand-500 hover:bg-brand-400 text-black font-extrabold uppercase tracking-widest shadow-[0_0_30px_rgba(171,226,37,0.3)] hover:shadow-[0_0_60px_rgba(171,226,37,0.6)] transform hover:-translate-y-1 transition-all ${isScrolled ? 'px-6 py-2.5 rounded-xl text-xs' : 'px-10 py-4 rounded-2xl text-sm'}`}
                 >
                   Download App
                 </button>
@@ -132,11 +140,11 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                     <div className="bg-neutral-900 border-2 border-brand-500/20 rounded-[32px] p-6 sm:p-8 text-center relative overflow-hidden group shadow-2xl">
                       <div className="absolute top-0 right-0 w-48 h-48 bg-brand-500/5 rounded-full blur-3xl -z-10"></div>
                       <Building2 className="w-12 h-12 text-brand-500 mx-auto mb-4" />
-                      <p className="text-[10px] font-black text-brand-500 uppercase tracking-[0.3em] mb-2">For Gym Owners Only</p>
-                      <h3 className="text-3xl sm:text-4xl font-black text-white uppercase italic tracking-tighter mb-6 leading-none">Expand Your <br/> Studio Business</h3>
+                      <p className="text-[10px] font-extrabold text-brand-500 uppercase tracking-[0.3em] mb-2">For Gym Owners Only</p>
+                      <h3 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tighter mb-6 leading-none">Expand Your <br/> Studio Business</h3>
                       <button 
                           onClick={() => { onNavigate('studio'); setMobileMenuOpen(false); }}
-                          className="w-full bg-brand-500 text-black py-4 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(171,226,37,0.3)] active:scale-95 transition-transform"
+                          className="w-full bg-brand-500 text-black py-4 rounded-xl font-extrabold uppercase tracking-widest text-sm flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(171,226,37,0.3)] active:scale-95 transition-transform"
                       >
                           Partner with us <ArrowRight className="w-5 h-5" />
                       </button>
@@ -149,7 +157,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                             key={link.name}
                             href={link.href}
                             onClick={() => { onNavigate('user'); setMobileMenuOpen(false); }}
-                            className="text-3xl sm:text-4xl font-black text-white uppercase italic tracking-tighter hover:text-brand-500 transition-colors"
+                            className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tighter hover:text-brand-500 transition-colors"
                         >
                             {link.name}
                         </a>
@@ -159,11 +167,11 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 <div className="mt-auto flex flex-col items-center">
                     <button 
                         onClick={() => { handleDownload(); setMobileMenuOpen(false); }}
-                        className="w-full max-w-sm bg-white text-black py-5 rounded-2xl text-lg font-black uppercase tracking-widest hover:bg-brand-500 transition-colors shadow-2xl active:scale-95 transition-transform"
+                        className="w-full max-w-sm bg-white text-black py-5 rounded-2xl text-lg font-extrabold uppercase tracking-widest hover:bg-brand-500 transition-colors shadow-2xl active:scale-95 transition-transform"
                     >
                         Get The App
                     </button>
-                    <p className="mt-8 text-neutral-600 text-[10px] font-bold uppercase tracking-widest">© {new Date().getFullYear()} Tamareen Inc.</p>
+                    <p className="mt-8 text-neutral-600 text-[10px] font-bold uppercase tracking-widest">© {new Date().getFullYear()} Tamareen · JECG Ventures SAL</p>
                 </div>
              </div>
           </motion.div>
