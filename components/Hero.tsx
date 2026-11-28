@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Star } from 'lucide-react';
 import StoreBadges from './StoreBadges';
+import Logo from './Logo';
 
 const marqueeItems = ['PILATES', 'REFORMER', 'YOGA', 'LAGREE', 'BOXING', 'STRENGTH', 'DANCE', 'CARDIO', 'TRAMPOLINE'];
 
@@ -17,9 +18,12 @@ const PhoneMockup: React.FC = () => (
     <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30" />
     <div className="absolute inset-0 bg-[#0b0b0b] px-4 pt-12 pb-6 flex flex-col">
       <div className="flex items-center justify-between mb-4">
-        <div>
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-black border border-white/10 flex items-center justify-center p-1.5"><Logo variant="icon" className="w-full h-full" /></div>
+          <div>
           <p className="text-[10px] text-neutral-500 font-medium">Good morning</p>
           <p className="text-white font-bold text-base leading-tight">Find your class</p>
+          </div>
         </div>
         <div className="flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full px-2.5 py-1">
           <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />

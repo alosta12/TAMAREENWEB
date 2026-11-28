@@ -15,3 +15,7 @@ export const detectStore = (): string | null => {
   if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) return APP_STORE_URL;
   return null;
 };
+
+// Brand assets — swap these for self-hosted files (e.g. '/brand/logo.png') once added to /public.
+export const LOGO_FULL_URL = 'https://i.imgur.com/PkLebdo.png';
+export const LOGO_ICON_URL = 'https://i.imgur.com/BaP54Ru.png';

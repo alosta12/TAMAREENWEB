@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LOGO_FULL_URL, LOGO_ICON_URL } from '../config/links';
 
 interface LogoProps {
   className?: string;
@@ -12,8 +13,8 @@ const Logo: React.FC<LogoProps> = ({ className = "", variant = 'full', colored =
   // ==============================================================================
   
   // Using the direct Imgur link provided to ensure it loads immediately.
-  const logoUrl = "https://i.imgur.com/PkLebdo.png"; 
-  const iconUrl = "https://i.imgur.com/BaP54Ru.png";
+  const logoUrl = LOGO_FULL_URL;
+  const iconUrl = LOGO_ICON_URL;
   
   // ==============================================================================
 
