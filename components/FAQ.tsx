@@ -1,132 +1,107 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 
-interface FAQItem {
+export interface FAQItem {
   question: string;
-  answer: React.ReactNode;
+  /** Plain-text answer — used for the FAQPage structured data (must match what's on the page). */
+  text: string;
+  /** Optional richer markup shown on the page instead of `text`. */
+  rich?: React.ReactNode;
 }
 
-const faqs: FAQItem[] = [
-  {
-    question: "How do credits work?",
-    answer: "Credits are your in-app currency to book classes. Each class has a credit value — usually between 12 and 40 credits. You use these credits to book any class at any partner studio."
-  },
-  {
-    question: "Do credits expire?",
-    answer: (
-        <div>
-            <p>Yes. Each bundle has its own validity period:</p>
-            <ul className="mt-2 list-disc pl-5 space-y-1 text-white/80">
-                <li><span className="text-brand-500 font-bold">Spark:</span> 30 days</li>
-                <li><span className="text-brand-500 font-bold">Flow:</span> 60 days</li>
-                <li><span className="text-brand-500 font-bold">Pulse:</span> 90 days</li>
-            </ul>
-        </div>
-    )
-  },
-  {
-    question: "How do I check in?",
-    answer: "Each booking generates a unique 5-digit code inside the app. Simply show this code at the studio reception to be marked present."
-  },
-  {
-    question: "How many classes can I get?",
-    answer: (
-      <div className="space-y-4">
-        <p className="text-neutral-400">The number of classes depends on the activity type. Here are typical credit ranges:</p>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-           <div className="bg-neutral-900 p-3 rounded-xl border border-white/5">
-            <span className="block text-xs text-brand-400 font-bold uppercase mb-1">Pilates Reformer</span>
-            <span className="text-white font-bold">24–40 credits</span>
-          </div>
-           <div className="bg-neutral-900 p-3 rounded-xl border border-white/5">
-            <span className="block text-xs text-brand-400 font-bold uppercase mb-1">Boxing / Strength / HIIT</span>
-            <span className="text-white font-bold">20–36 credits</span>
-          </div>
-           <div className="bg-neutral-900 p-3 rounded-xl border border-white/5">
-            <span className="block text-xs text-brand-400 font-bold uppercase mb-1">Premium Specialty</span>
-            <span className="text-white font-bold">32–48 credits</span>
-          </div>
-          <div className="bg-neutral-900 p-3 rounded-xl border border-white/5">
-            <span className="block text-xs text-brand-400 font-bold uppercase mb-1">Yoga / Mat / Dance</span>
-            <span className="text-white font-bold">16–28 credits</span>
-          </div>
-          <div className="bg-neutral-900 p-3 rounded-xl border border-white/5">
-            <span className="block text-xs text-brand-400 font-bold uppercase mb-1">Gym Day-Pass</span>
-            <span className="text-white font-bold">12–24 credits</span>
-          </div>
-        </div>
+const ranges = [
+  ['Pilates reformer', '24–40'],
+  ['Boxing / strength / HIIT', '20–36'],
+  ['Premium specialty', '32–48'],
+  ['Yoga / mat / dance', '16–28'],
+  ['Gym day-pass', '12–24'],
+];
 
-        <div className="mt-4 pt-4 border-t border-white/10">
-          <p className="text-sm font-semibold text-white mb-2">Bundle Averages:</p>
-          <ul className="space-y-2 text-sm text-neutral-400">
-            <li className="flex justify-between"><span className="text-white">Spark (40cr)</span> <span>1–2 classes</span></li>
-            <li className="flex justify-between"><span className="text-white">Flow (105cr)</span> <span>3–5 classes</span></li>
-            <li className="flex justify-between"><span className="text-white">Pulse (220cr)</span> <span>7–10 classes</span></li>
-          </ul>
+export const faqs: FAQItem[] = [
+  {
+    question: 'What is Tamareen?',
+    text: "Tamareen is a fitness app for Beirut, Lebanon. One credit wallet lets you book classes at partner boutique studios — pilates, reformer, yoga, Lagree, boxing, dance and more — with no membership or contract.",
+  },
+  {
+    question: 'How do credits work?',
+    text: 'Credits are your in-app currency for booking classes. Each class has its own credit value, usually between 12 and 40 credits, and you can spend your credits at any partner studio.',
+  },
+  {
+    question: 'How much does Tamareen cost?',
+    text: 'The app is free to download. You buy credit packs in the app: Spark is $19.99 for 40 credits, Flow is $49.99 for 105 credits (5 on us) and Pulse is $99.99 for 220 credits (20 on us).',
+  },
+  {
+    question: 'Is Tamareen a membership?',
+    text: "No. There's no membership and no contract. Buy a credit pack when you need one and spend it on the classes you want, at any partner studio.",
+  },
+  {
+    question: 'How many classes can I book?',
+    text: 'It depends on the activity. Typical ranges are pilates reformer 24–40 credits, boxing, strength and HIIT 20–36, premium specialty 32–48, yoga, mat and dance 16–28, and a gym day-pass 12–24. On average Spark covers 1–2 classes, Flow 3–5 and Pulse 7–10.',
+    rich: (
+      <div className="space-y-4">
+        <p>It depends on the activity. Typical credit ranges:</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {ranges.map(([k, v]) => (
+            <div key={k} className="bg-neutral-900 px-3 py-2.5 rounded-xl border border-white/5 flex justify-between gap-3 text-sm">
+              <span className="text-neutral-400">{k}</span>
+              <span className="text-white font-semibold whitespace-nowrap">{v} cr</span>
+            </div>
+          ))}
         </div>
+        <p className="text-sm">On average <span className="text-white">Spark</span> covers 1–2 classes, <span className="text-white">Flow</span> 3–5 and <span className="text-white">Pulse</span> 7–10.</p>
       </div>
-    )
+    ),
   },
   {
-      question: "Can I use my credits at any studio?",
-      answer: "Yes. Credits work across all partner gyms and studios on Tamareen. You are not locked into one location."
+    question: 'How do I check in at the studio?',
+    text: 'Each booking gets a unique 5-digit code in the app. It appears 1 hour before class — show it at the studio reception to be marked present.',
   },
   {
-      question: "Can I buy more credits anytime?",
-      answer: "Absolutely — you can top up whenever you need more credits directly from the app."
-  }
+    question: 'Can I cancel a class?',
+    text: 'Yes. Cancel at least 6 hours before the class starts and your credits go back to your wallet. Later cancellations are not refunded.',
+  },
+  {
+    question: 'Which studios can I book in Beirut?',
+    text: "Tamareen partners with boutique studios across Beirut for pilates, reformer, yoga, Lagree, boxing, dance, cardio and more. Open the map in the app to see the studios near you, and we're adding new partners all the time.",
+  },
 ];
 
 const FAQ: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 bg-neutral-900 border-t border-white/5">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-           <div className="w-12 h-12 bg-neutral-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/5">
-              <HelpCircle className="w-6 h-6 text-brand-500" />
-           </div>
-          <h2 className="text-3xl font-black text-white mb-4">Frequently Asked Questions</h2>
-          <p className="text-neutral-400">Everything you need to know about credits, booking, and check-ins.</p>
+    <section id="faq" className="py-16 md:py-20 bg-neutral-950 border-t border-white/5">
+      <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-[-0.02em] mb-3">Frequently asked questions</h2>
+          <p className="text-neutral-400">Credits, booking and check-ins at Beirut's studios.</p>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div 
-              key={index} 
-              className="bg-neutral-800/30 border border-white/5 rounded-2xl overflow-hidden hover:bg-neutral-800/50 transition-colors"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-6 text-left"
-              >
-                <span className="text-lg font-bold text-white pr-8">{faq.question}</span>
-                {openIndex === index ? (
-                  <ChevronUp className="w-5 h-5 text-brand-500 flex-shrink-0" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-neutral-500 flex-shrink-0" />
-                )}
-              </button>
-              
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+        <div className="space-y-2.5">
+          {faqs.map((faq, index) => {
+            const open = openIndex === index;
+            return (
+              <div key={faq.question} className="bg-neutral-900/60 border border-white/5 rounded-2xl overflow-hidden">
+                <h3>
+                  <button
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    aria-expanded={open}
+                    aria-controls={`faq-${index}`}
+                    className="w-full flex items-center justify-between gap-6 px-5 py-4 text-left"
                   >
-                    <div className="px-6 pb-6 text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+                    <span className="text-base md:text-lg font-semibold text-white">{faq.question}</span>
+                    <ChevronDown className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-brand-500' : 'text-neutral-500'}`} />
+                  </button>
+                </h3>
+                {/* Always in the HTML (crawlable); collapsed with CSS */}
+                <div id={`faq-${index}`} className={`grid transition-[grid-template-rows] duration-200 ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                  <div className="overflow-hidden">
+                    <div className="px-5 pb-5 text-neutral-400 leading-relaxed">{faq.rich ?? <p>{faq.text}</p>}</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

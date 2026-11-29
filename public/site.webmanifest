@@ -1,0 +1,17 @@
+{
+  "name": "Tamareen",
+  "short_name": "Tamareen",
+  "description": "Book boutique fitness classes in Beirut with one credit wallet.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "related_applications": [
+    { "platform": "itunes", "url": "https://apps.apple.com/lb/app/tamareen-fitness/id6760870297", "id": "6760870297" },
+    { "platform": "play", "url": "https://play.google.com/store/apps/details?id=app.tamareen.tamareen", "id": "app.tamareen.tamareen" }
+  ]
+}
