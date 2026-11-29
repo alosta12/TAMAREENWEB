@@ -28,7 +28,7 @@ const organization = {
     '@type': 'ContactPoint',
     contactType: 'customer support',
     email: SUPPORT_EMAIL,
-    telephone: '+961-76-514-046',
+    telephone: '+961-76-319-603',
     areaServed: 'LB',
     availableLanguage: ['English', 'Arabic'],
   },

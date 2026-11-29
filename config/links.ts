@@ -5,7 +5,7 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/tamareen.app';
 export const SUPPORT_EMAIL = 'support@tamareen.app';
-export const WHATSAPP_URL = 'https://wa.me/96176514046';
+export const WHATSAPP_URL = 'https://wa.me/96176319603';
 
 /** Best store for the current device: iOS → App Store, Android → Play, otherwise null. */
 export const detectStore = (): string | null => {
