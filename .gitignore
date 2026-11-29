@@ -23,5 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 
-# AI Studio / Prompts
+
+.firebase
+.firebaserc
+build/
+firebase.json
+package-lock.json
+yarn.lock
+.env
+
 migrated_prompt_history/

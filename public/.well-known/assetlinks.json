@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.tamareen.tamareen",
+      "sha256_cert_fingerprints": [
+        "71:F2:93:00:8B:66:7B:2A:C5:B1:DB:7F:87:C6:C7:C3:07:62:31:74:D7:BE:7D:1F:67:A8:86:01:B8:25:62:02",
+        "BE:56:23:C1:33:30:2C:EE:63:71:AD:2D:5F:C3:7D:A1:F2:AC:B8:2F:12:77:16:90:79:BB:65:4C:89:EE:DA:B0",
+        "32:7D:36:AB:1D:8B:32:2E:9C:0A:F3:DE:5C:AC:62:4C:F8:4B:9F:9B:9D:69:69:BE:83:B3:D3:80:AF:9D:D1:F4"
+      ]
+    }
+  }
+]

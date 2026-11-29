@@ -1,4 +1,4 @@
-import React, { useState, Suspense } from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -7,20 +7,28 @@ import FAQ from './components/FAQ';
 import StudioCTA from './components/StudioCTA';
 import Footer from './components/Footer';
 import StudioLanding from './components/StudioLanding';
-
-// Lazy load the ChatWidget to improve initial page load performance
-const ChatWidget = React.lazy(() => import('./components/ChatWidget'));
+import PrivacyPolicyPage from './pages/public/PrivacyPolicyPage';
+import SupportPage from './pages/public/SupportPage';
 
 type Page = 'user' | 'studio';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('user');
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
 
   const navigateTo = (page: Page) => {
     setCurrentPage(page);
     // Instant scroll to top to prevent staying at bottom of new page
     window.scrollTo(0, 0);
   };
+
+  if (pathname === '/privacy-policy') {
+    return <PrivacyPolicyPage />;
+  }
+
+  if (pathname === '/support') {
+    return <SupportPage />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-900 selection:bg-brand-500/30 selection:text-brand-200 font-sans">
@@ -34,9 +42,6 @@ const App: React.FC = () => {
             <Pricing />
             <StudioCTA onNavigate={navigateTo} />
             <FAQ />
-            <Suspense fallback={null}>
-              <ChatWidget />
-            </Suspense>
           </>
         ) : (
           <StudioLanding />

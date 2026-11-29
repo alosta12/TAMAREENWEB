@@ -36,14 +36,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li><a href="#faq" onClick={() => onNavigate('user')} className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">FAQ</a></li>
               <li><a href="#pricing" onClick={() => onNavigate('user')} className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Pricing</a></li>
               <li><button onClick={() => onNavigate('studio')} className="text-neutral-500 hover:text-brand-400 text-sm transition-colors text-left font-bold text-brand-500/80">Partner with Us</button></li>
-              <li><a href="#" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Contact</a></li>
+              <li><a href="/support" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Contact</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-bold mb-6">Legal</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Privacy Policy</a></li>
+              <li><a href="/privacy-policy" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Privacy Policy</a></li>
               <li><a href="#" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Terms of Service</a></li>
               <li><a href="#" className="text-neutral-500 hover:text-brand-400 text-sm transition-colors">Cookie Policy</a></li>
             </ul>
